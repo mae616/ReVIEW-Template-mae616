@@ -1,10 +1,11 @@
 PREDEF:
-  - preface.re
+  - 00_preface.re
 
 CHAPS:
-  - article.re
+  - 01_cover.re
+  - 02_article.re
 
 APPENDIX:
 
 POSTDEF:
-  - contributors.re
+  - 99_contributors.re

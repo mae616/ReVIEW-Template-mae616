@@ -8,6 +8,31 @@
 # major versionが違うときにはエラーを出す。
 review_version: 5.0
 
+# リスト関連の書式設定
+list_caption: "%s"
+list_caption_position: "top"
+list_header: "リスト"
+
+# 表関連の書式設定
+table_caption: "%s"
+table_caption_position: "top"
+table_header: "表"
+
+# 図関連の書式設定
+image_caption: "%s"
+image_caption_position: "bottom"
+image_header: "図"
+
+# 数式関連の書式設定
+equation_caption: "%s"
+equation_caption_position: "bottom"
+equation_header: "式"
+
+# カスタムブロックの登録
+custom_blocks:
+  - flat
+  - chaptercover
+
 # ほかの設定ファイルの継承を指定できる。同じパラメータに異なる値がある場合は、
 # 呼び出し元の値が優先される。
 # A.yml、B.ymlのパラメータを継承する例。A.ymlとB.ymlに同じパラメータがある
@@ -17,15 +42,17 @@ review_version: 5.0
 # inherit: ["A.yml", "B.yml"]
 
 # ブック名(ファイル名になるもの。ASCII範囲の文字を使用)
-bookname: ReVIEW-Template
+bookname: カチャカチャしながらWebブラウザとJavaScriptを体系的に学ぶ_1巻
 # 記述言語。省略した場合はja
 language: ja
+# カチャカチャしながらWebブラウザとJavaScriptを体系的に学ぶ_1巻
+# ──DOMとイベントで理解する「動くWebページ」のしくみ
 
 # 書名
-booktitle: {name: "Re:VIEWテンプレート", file-as: "reviewテンプレート"}
+booktitle: {name: "カチャカチャしながらWebブラウザとJavaScriptを体系的に学ぶ ① ──DOMとイベントで理解する「動くWebページ」のしくみ", file-as: "reviewテンプレート"}
 
 # 著者名。「, 」で区切って複数指定できる
-aut: [{name: "TechBooster編", file-as: "techboosterヘン"}]
+aut: [{name: "mae616", file-as: "mae616"}]
 
 # 以下はオプション
 # 以下はオプション(autと同じように配列書式で複数指定可能)。
@@ -47,7 +74,7 @@ aut: [{name: "TechBooster編", file-as: "techboosterヘン"}]
 # a-csl, csl: 監修者
 # a-dsr, dsr: デザイナ
 # a-edt, edt: 編集者
-edt: ["mhidaka"]
+# edt: ["mhidaka"]
 # a-ill, ill: イラストレータ
 # a-lyr, lyr: 歌詞作成者
 # a-mdc, mdc: メタデータセットの一次的責任者
@@ -56,8 +83,9 @@ edt: ["mhidaka"]
 # a-oth, oth: その他
 # a-pht, pht: 撮影責任者
 # a-pbl, pbl: 出版社（発行所）
-pbl: TechBooster
+# pbl: ねこのしっぽ
 # a-prt, prt: 印刷所
+prt: ねこのしっぽ
 # prt: TechBooster
 # a-red, red: 項目の枠組起草者
 # a-rev, rev: 評論者
@@ -69,15 +97,15 @@ pbl: TechBooster
 # contact: 連絡先
 
 # 刊行日(省略した場合は実行時の日付)
-date: 2025-5-31
+date: 2025-05-31
 # 発行年月。YYYY-MM-DD形式による配列指定。省略した場合はdateを使用する
 # 複数指定する場合は次のように記述する
 # [["初版第1刷の日付", "初版第2刷の日付"], ["第2版第1刷の日付"]]
 # 日付の後ろを空白文字で区切り、任意の文字列を置くことも可能。
-history: [["2025-5-31 技術書典18版 v1.0.0"]]
+history: [["2025-05-31 技術書典18 版 v1.0.0"]]
 # 権利表記(配列で複数指定可)
 # rights: (C) 2016 Re:VIEW Developers
-rights: (C) 2017-2022 TechBooster
+rights: (C) 2025 mae616
 # description: 説明
 # subject: 短い説明用タグ(配列で複数指定可)
 # type: 書籍のカテゴリーなど(配列で複数指定可)
@@ -130,14 +158,14 @@ toc: true
 #
 # 表紙に配置し、書籍の影絵にも利用する画像ファイル。省略した場合はnull (画像を使わない)。画像ディレクトリ内に置いてもディレクトリ名は不要(例: cover.jpg)
 # PDFMaker 固有の表紙設定は pdfmaker セクション内で上書き可能
-# coverimage: cover.png
+coverimage: cover-b5.png
 #
 # 表紙の後に大扉ページを作成するか。省略した場合はtrue (作成する)
 titlepage: true
-#
-# 自動生成される大扉ページを上書きするファイル。ファイル名を指定すると大扉として入る (PDFMaker向けにはLaTeXソース断片、EPUBMaker向けにはHTMLファイル)
-# titlefile: null
-#
+
+# 自動生成される大扉ページを上書きするファイル
+titlefile: title.tex
+
 # 原書大扉ページにするファイル。ファイル名を指定すると原書大扉として入る (PDFMaker向けにはLaTeXソース断片、EPUBMaker向けにはHTMLファイル)
 # originaltitlefile: null
 #
@@ -170,8 +198,8 @@ colophon: true
 # imagedir内から取り込まれる対象となるファイル拡張子。省略した場合は以下
 # image_ext: ["png", "gif", "jpg", "jpeg", "svg", "ttf", "woff", "otf"]
 
-# fontdir内から取り込まれる対象となるファイル拡張子。省略した場合は以下
-# font_ext: ["ttf", "woff", "otf"]
+# fontdir内から取り込まれる対象となるファイル拡張子
+font_ext: ["ttf", "woff", "otf"]
 
 # ソースコードハイライトを利用する (rouge,pygmentsには外部gemが必要)
 # highlight:
@@ -222,11 +250,6 @@ colophon: true
 
 # math_formatがimgmathの場合の設定
 # 以下のパラメータを有効にするときには、
-# imgmath_options:
-#    パラメータ: 値
-#    パラメータ: 値
-#   ...
-# という構成にする必要がある(インデントさせる)
 # imgmath_options:
   # 使用する画像拡張子。通常は「png」か「svg」（svgの場合は、pdfcrop_pixelize_cmdの-pngも-svgにする）
   # format: png
@@ -372,13 +395,26 @@ texstyle: ["reviewmacro"]
 # hiddenfolio=nikko-pcは日光企画向けのノドへの隠しノンブル配置
 #
 # B5の設定(10pt 40文字×35行) - 紙版
-texdocumentclass: ["review-jsbook", "media=print,paper=b5,serial_pagination=true,hiddenfolio=nikko-pc,openany,fontsize=10pt,baselineskip=15.4pt,line_length=40zw,number_of_lines=35,head_space=30mm,headsep=10mm,headheight=5mm,footskip=10mm"]
+texdocumentclass: ["review-jsbook", "media=print,paper=b5,serial_pagination=true,hiddenfolio=nikko-pc,openany,fontsize=11.5pt,baselineskip=19.5pt,line_length=45zw,number_of_lines=35,head_space=30mm,headsep=5mm,headheight=5mm,footskip=10mm"]
 # B5の設定(10pt 40文字×35行) - 電子版
 # texdocumentclass: ["review-jsbook", "media=ebook,paper=b5,serial_pagination=true,openany,fontsize=10pt,baselineskip=15.4pt,line_length=40zw,number_of_lines=35,head_space=30mm,headsep=10mm,headheight=5mm,footskip=10mm"]
 # A5の設定(9pt 38文字×37行) - 紙版
 # texdocumentclass: ["review-jsbook", "media=print,paper=a5,serial_pagination=true,hiddenfolio=nikko-pc,openany,fontsize=9pt,baselineskip=13pt,line_length=38zw,number_of_lines=37,head_space=15mm,headsep=3mm,headheight=5mm,footskip=10mm"]
 # A5の設定(9pt 38文字×37行) - 電子版
 # texdocumentclass: ["review-jsbook", "media=ebook,paper=a5,serial_pagination=true,openany,fontsize=9pt,baselineskip=13pt,line_length=38zw,number_of_lines=37,head_space=15mm,headsep=3mm,headheight=5mm,footskip=10mm"]
+#
+# LaTeX用のコマンドを指定する
+texcommand: "uplatex"
+
+# LaTeXのコマンドに渡すオプションを指定する
+texoptions: "-interaction=nonstopmode -file-line-error -halt-on-error"
+
+# LaTeX用のdvi変換コマンドを指定する(dvipdfmx)
+dvicommand: "dvipdfmx"
+
+# LaTeX用のdvi変換コマンドのオプションを指定する。変換が遅い場合は`-d 5 -z 3`等にする
+dvioptions: "-d 5 -z 9 -V 7"
+
 #
 # LaTeX用のコマンドを指定する
 # texcommand: "uplatex"
@@ -469,6 +505,9 @@ pdfmaker:
   #     options: "colback=black!5!white"
   #     options_with_caption: "colbacktitle=black!25!white"
   #
+  # PDFにフォントを埋め込む設定
+  embed_fonts: true
+  #
   # pdfmaker:階層を使うものはここまで
 
 # 以下のパラメータを有効にするときには、
@@ -485,6 +524,6 @@ webmaker:
 techbooster:
   # 表紙および裏表紙を実寸ではなく仕上がりサイズにリサイズするか
   # texdocumentclassでcover_fit_page=trueを付けるのと同じ
-  # cover_fit_page: true
+  cover_fit_page: true
   # 裏表紙画像指定。画像はimages/から探索される
   # backcoverimage: backcover.jpg

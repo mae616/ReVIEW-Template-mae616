@@ -1,1 +1,156 @@
 % for user-defined macro
+
+% イラスト配置用マクロ
+\newcommand{\insertpreface}[2][1.0]{  % #1=スケール（デフォルト1.0）, #2=ファイル名
+  \begin{center}
+    \includegraphics[width=#1\textwidth]{images/#2}
+    \vspace{1em}  % イラストと本文との間隔を2emから1emに縮小
+  \end{center}
+}
+
+% 日本語フォントの設定
+\RequirePackage[deluxe,uplatex]{otf}
+
+% PDFにフォントを埋め込む設定
+\usepackage[dvipdfmx]{graphicx}
+\usepackage[dvipdfmx]{hyperref}
+\AtBeginDvi{\special{pdf:tounicode EUC-UCS2}}
+
+% フォント設定（シンプルに）
+\renewcommand{\headfont}{\normalfont}
+
+% カラー定義
+\definecolor{white}{RGB}{255,255,255}
+\definecolor{black}{RGB}{38,38,38}
+\definecolor{gray}{RGB}{77,77,77}
+
+% コードブロックのフォント設定
+\renewcommand{\ttdefault}{jis}
+
+% カバー画像を表示するマクロ
+\newcommand{\coverpagecontent}{
+  \begin{center}
+    \includegraphics[width=0.7\textwidth,height=0.7\textheight,keepaspectratio]{images/byebye}
+  \end{center}
+}
+
+% 奥付けマクロの再定義
+\makeatletter
+\def\reviewcolophonpagecont{
+  \reviewcolophon
+  \thispagestyle{empty}
+  \vspace*{5em}
+  % カバー画像を表示（サイズを少し小さく）
+  \begin{center}
+    \includegraphics[width=0.65\textwidth,height=0.45\textheight,keepaspectratio]{images/byebye}
+  \end{center}
+  \vspace*{0.2em}
+  {\noindent\normalfont\large\review@booktitlename}\\[0.1em]
+  \ifdefined\review@subtitlename
+    {\noindent\normalfont\normalsize\review@subtitlename}\\[0.1em]
+  \fi
+  \noindent\rule{0.95\textwidth}{0.4pt}\\[0.1em]
+  {\noindent\review@pubhistories}\\[0.1em]
+  
+  \begin{tabularx}{0.95\textwidth}{lX}
+    \review@colophonnames
+  \end{tabularx}\\[0.1em]
+  
+  \noindent\rule{0.95\textwidth}{0.4pt}\\[0.1em]
+  \ifdefined\review@rights
+    \review@rights
+  \fi
+  \vspace*{2em}
+  \begin{center}
+    \normalsize\thepage
+  \end{center}
+}
+\makeatother
+
+% 文書開始時のスタイル設定
+\AtBeginDocument{%
+  \pagestyle{fancy}
+  \setlength{\headheight}{14pt}
+  \setlength{\headsep}{0.5em}
+  \renewcommand{\headrulewidth}{0.8pt}
+  \renewcommand{\headrule}{\vspace{0.3em}\hrule width\headwidth height\headrulewidth\vspace{0.3em}}
+  \fancyhf{}  % ヘッダーとフッターをクリア
+  \fancyhead[L]{\leftmark}  % 左ヘッダーに章名を表示
+  \fancyfoot[C]{\thepage}  % 中央フッターにページ番号を表示
+}
+
+% プリアンブル部分
+\fancypagestyle{plain}{
+  \fancyhf{}  % ヘッダーとフッターをクリア
+  \renewcommand{\headrulewidth}{0pt}  % ヘッダーの線を消す
+  \fancyfoot[C]{\thepage}  % 中央フッターにページ番号を表示
+}
+
+% 付録用の設定
+\makeatletter
+\newcommand{\appendixmark}[1]{%
+  \markboth{\appendixname\space\thechapter}{#1}%
+}
+
+% 章のカバーページを表示するマクロ
+\newcommand{\chaptercoverpagecontent}[3]{
+  % \cleardoublepage を \clearpage に変更する
+  \clearpage
+  \if@mainmatter
+    % 通常の章の場合
+    \fancyhf{}  % ヘッダーをクリア
+    \fancyhead[LE]{第\thechapter 章 #1}  % 左ヘッダーに章名を表示
+    \fancyhead[RO]{\rightmark}  % 右ヘッダー
+    \fancyfoot[C]{\thepage}  % 中央フッターにページ番号を表示
+    \begin{minipage}{\textwidth}
+      \begin{center}
+        {\Huge\bfseries 第\arabic{chapter}章}\\[1em]
+        {\Huge\bfseries #1}
+      \end{center}
+    \end{minipage}
+  \else
+    % 付録の場合
+    \appendixmark{#1}
+    \fancyhf{}  % ヘッダーとフッターをクリア
+    \fancyhead[LE]{\leftmark}  % 左ヘッダーに章名を表示
+    \fancyhead[RO]{\rightmark}  % 右ヘッダー
+    \fancyfoot[C]{\thepage}  % 中央フッターにページ番号を表示
+    \begin{minipage}{\textwidth}
+      \begin{center}
+        {\Huge\bfseries \appendixname\space\thechapter}\\[1em]
+        {\Huge\bfseries #1}
+      \end{center}
+    \end{minipage}
+  \fi
+  \thispagestyle{plain}
+  \vspace*{2em}
+
+  \begin{center}
+    \includegraphics[width=0.7\textwidth,height=0.5\textheight,keepaspectratio]{#2}
+    \par  % 改行を確実に入れる
+    \vspace{0.5em}  % スペースを広げる
+    \begin{minipage}[t]{0.8\textwidth}
+      #3
+    \end{minipage}  % 正しい閉じ方
+  \end{center}
+  \clearpage
+  \pagestyle{fancy}  % 次のページ以降のスタイルを設定
+}
+
+% 付録開始時の設定
+\let\oldappendix\appendix
+\renewcommand{\appendix}{%
+  \oldappendix
+  \renewcommand{\thechapter}{\Alph{chapter}}
+  \renewcommand{\appendixname}{}
+  \fancyhf{}  % ヘッダーとフッターをクリア
+  % \fancyhead[LE]{\leftmark}  % 左ヘッダーに章名を表示
+  % \fancyhead[RO]{\rightmark}  % 右ヘッダー
+  \fancyfoot[C]{\thepage}  % 中央フッターにページ番号を表示
+}
+\makeatother
+
+% 表紙画像をPDFページいっぱいに表示（比率保持）
+\makeatletter
+\def\review@coverimageoption{width=5.5\paperwidth,height=1.07\paperheight,keepaspectratio}
+\makeatother

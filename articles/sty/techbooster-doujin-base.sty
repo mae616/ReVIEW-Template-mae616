@@ -80,28 +80,37 @@
 \long\def\listcaption#1:#2\relax{\buildcaption{}{#1}{#2}}
 
 \renewcommand{\reviewimagecaption}[1]{%
-  {\def\captionhead{\sffamily{\color{black!30!white}{▲}}}
-   \caption{#1}}}
+  \begin{center}#1\end{center}}
 
 \renewcommand{\reviewtablecaption}[1]{%
   {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
-   \caption{#1}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
+
+\renewcommand{\reviewequationcaption}[1]{%
+  {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
 
 \renewcommand{\reviewlistcaption}[1]{%
   {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
-   \medskip{\listcaption#1\relax}\vspace*{-1.3zw}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
 
 \renewcommand{\reviewsourcecaption}[1]{%
   {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
-   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
 
 \renewcommand{\reviewemlistcaption}[1]{%
   {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
-   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
 
 \renewcommand{\reviewcmdcaption}[1]{%
   {\def\captionhead{\sffamily{\color{black!30!white}{▼}}}
-   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}}
+   \medskip{\buildcaption{}{}{#1}\relax}\vspace*{-1.3zw}}
+}
 
 \renewcommand{\reviewindepimagecaption}[1]{%
   \begin{center}#1\end{center}}
@@ -230,3 +239,4 @@
 \fi
 
 \makeatother
+

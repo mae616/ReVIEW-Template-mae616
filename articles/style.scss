@@ -6,9 +6,9 @@ $paragraph-margin-bottom: $font-size * 0.75;
 
 // デフォルトの装飾を上書く
 body {
-	font-family: "Helvetica Neue", Helvetica, Arial, Meiryo, "メイリオ", sans-serif;
+	font-family: "游ゴシック", Helvetica, Arial, Meiryo, "メイリオ", sans-serif;
 	font-size: $font-size;
-	line-height: 24px / $font-size;
+	line-height: calc(40px / $font-size);
 }
 h2 {
 	border-bottom: 1px solid #ccc;
