@@ -31,11 +31,7 @@
     "vivliostyle": "grunt vivliostyle",
     "test": "npm run html"
   },
-  "dependencies": {
-    "i": "^0.3.7",
-    "pdf": "^0.1.0",
-    "run": "^1.5.0"
-  },
+  "dependencies": {},
   "devDependencies": {
     "grunt": "^1.6.1",
     "grunt-cli": "^1.4.3",
