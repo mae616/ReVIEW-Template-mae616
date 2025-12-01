@@ -21,6 +21,7 @@
     "global-bundler": "gem install bundler",
     "global": "npm run global-bundler",
     "pdf": "grunt pdf",
+    "pdf-denshi": "cd articles && review-pdfmaker config-ebook.yml",
     "md": "grunt markdown",
     "html": "grunt html",
     "text": "grunt text",
@@ -30,7 +31,11 @@
     "vivliostyle": "grunt vivliostyle",
     "test": "npm run html"
   },
-  "dependencies": {},
+  "dependencies": {
+    "i": "^0.3.7",
+    "pdf": "^0.1.0",
+    "run": "^1.5.0"
+  },
   "devDependencies": {
     "grunt": "^1.6.1",
     "grunt-cli": "^1.4.3",

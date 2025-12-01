@@ -413,6 +413,7 @@ texoptions: "-interaction=nonstopmode -file-line-error -halt-on-error"
 dvicommand: "dvipdfmx"
 
 # LaTeX用のdvi変換コマンドのオプションを指定する。変換が遅い場合は`-d 5 -z 3`等にする
+# フォント埋め込みは embed_fonts: true と LaTeX側の設定で行う
 dvioptions: "-d 5 -z 9 -V 7"
 
 #
