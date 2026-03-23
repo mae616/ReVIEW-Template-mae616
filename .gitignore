@@ -10,3 +10,6 @@ articles/*.html
 articles/*.xml
 articles/*.txt
 .DS_Store
+
+# PDFページ画像化ツールの出力
+output/sample-pages/

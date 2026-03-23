@@ -298,6 +298,89 @@ Re:VIEW 3以降で変わったことの詳細については、以下を参照�
 
 * https://github.com/TechBooster/ReVIEW-Template/releases
 
+## AI執筆ワークフロー（Cursor Agent）
+
+このテンプレートにはCursor IDEのエージェント機能を使った執筆ワークフローが組み込まれています。
+
+### セットアップ
+
+CursorでこのリポジトリのフォルダをAgentモード（`Cmd+I`）で使用してください。`.cursor/` 内のルールとエージェント定義が自動的に読み込まれます。
+
+### エージェント一覧
+
+Cursorのチャット/Agentモードで `/エージェント名` で呼び出せます。
+
+| コマンド | 役割 | 出力 |
+|---------|------|------|
+| `/research-advisor` | テーマの調査・クラッシュコース検索・壁打ち | 調査レポート |
+| `/resume-builder` | 書籍全体のレジュメ作成 | `redume.md` |
+| `/chapter-planner` | 章ごとの詳細な内容設計 | `chapter-details.md` |
+| `/chapter-writer` | 章ごとの執筆ガイド作成 | `chapterXX-writing-guide.md` |
+| `/article-writer` | Re:VIEW記事の執筆 | `articles/*.re` |
+| `/proofreader` | 校正・整合性チェック | 校正レポート |
+
+### 執筆の流れ
+
+```
+Step 0: /research-advisor   テーマの調査・インプット（何度でも）
+           ↓ ↑
+Step 1: /resume-builder     書籍全体の設計図を作る
+           ↓
+Step 2: /chapter-planner    章の骨組みを詳細化する
+           ↓
+Step 3: /chapter-writer     章ごとの執筆ガイドを作る
+           ↓
+Step 4: /article-writer     Re:VIEW形式で原稿を書く
+           ↓
+Step 5: /proofreader        校正・チェック
+```
+
+### ルール（自動適用）
+
+| ファイル | 適用条件 | 内容 |
+|---------|---------|------|
+| `.cursor/rules/technical-writer.mdc` | 常時 | テクニカルライターのペルソナ・文体 |
+| `.cursor/rules/review-format.mdc` | `.re`ファイル編集時 | Re:VIEW記法のルール |
+| `.cursor/rules/writing-workflow.mdc` | AI判断 | 執筆ワークフローの全体像 |
+
+### 新しい巻を始めるとき
+
+1. このリポジトリをフォーク
+2. `redume.md`, `chapter-details.md`, `chapter*-writing-guide.md` を削除
+3. `articles/` 内の原稿ファイル（.re）を削除（テンプレートは残す）
+4. `articles/config.yml` の書籍情報を更新
+5. `/research-advisor` または `/resume-builder` から開始
+
+## ツール
+
+### PDFページ画像化ツール
+
+PDFの指定ページをPNG画像として保存します。サンプルページの作成や告知用画像の準備に便利です。
+
+前提: `brew install poppler` でpopplerをインストールしてください。
+
+```bash
+# 基本的な使い方
+./tools/pdf-to-images.sh <PDFファイル> <ページ指定> [出力ディレクトリ] [DPI]
+
+# 例: 1, 3, 5ページを画像化
+./tools/pdf-to-images.sh articles/book.pdf 1,3,5
+
+# 例: 1〜10ページを指定ディレクトリに300DPIで出力
+./tools/pdf-to-images.sh articles/book.pdf 1-10 output/samples 300
+
+# 例: 全ページを画像化
+./tools/pdf-to-images.sh articles/book.pdf all
+
+# ページ指定の書式
+#   1,3,5      → 1, 3, 5ページ
+#   1-5        → 1〜5ページ
+#   1,3-5,10   → 1, 3〜5, 10ページ
+#   all        → 全ページ
+```
+
+出力先はデフォルトで `output/sample-pages/` に保存されます。
+
 ## 権利
 
  * 設定ファイル、テンプレートなど制作環境（techbooster-doujin-base.styなど）はMITライセンスです
