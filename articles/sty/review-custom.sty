@@ -9,14 +9,7 @@
 }
 
 % 日本語フォントの設定
-\RequirePackage[deluxe,uplatex]{otf}
-
-% PDFにフォントを埋め込む設定
-\usepackage[dvipdfmx]{graphicx}
-\usepackage[dvipdfmx]{hyperref}
-\AtBeginDvi{\special{pdf:tounicode EUC-UCS2}}
-% フォント埋め込みを確実にする設定（embed_fonts: true と併用）
-\special{pdf:docinfo << /Creator (Re:VIEW) /Producer (dvipdfmx) >>}
+% otf, graphicx, hyperref は review-base.sty で読み込み済みのため、ここでは読み込まない
 
 % フォント設定（シンプルに）
 \renewcommand{\headfont}{\normalfont}
@@ -27,7 +20,9 @@
 \definecolor{gray}{RGB}{77,77,77}
 
 % コードブロックのフォント設定
-\renewcommand{\ttdefault}{jis}
+% jis仮想フォントはPDFに埋め込めないため、lmodern（T1エンコーディング）を使用
+% lmodern は review-base.sty で読み込み済み
+\renewcommand{\ttdefault}{lmtt}
 
 % カバー画像を表示するマクロ
 \newcommand{\coverpagecontent}{
